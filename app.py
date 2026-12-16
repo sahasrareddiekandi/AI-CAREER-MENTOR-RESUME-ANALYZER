@@ -142,7 +142,9 @@ if page == "Dashboard":
         ]
     })
 
-    fig, ax = plt.subplots()
+    st.bar_chart(
+    career_data.set_index("Career")
+    )
 
     ax.bar(
         career_data["Career"],
