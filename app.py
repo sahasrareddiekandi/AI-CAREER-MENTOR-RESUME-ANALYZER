@@ -1,6 +1,6 @@
+
 import streamlit as st
 import pandas as pd
-import matplotlib.pyplot as plt
 
 from skill_detector import detect_skills
 from resume_score import calculate_score
@@ -9,6 +9,7 @@ from pdf_reader import extract_text
 from interview_questions import get_questions
 from course_recommender import get_courses
 from certifications import get_certifications
+
 
 st.set_page_config(
     page_title="AI Career Mentor Pro",
@@ -46,6 +47,7 @@ page = st.sidebar.radio(
     ]
 )
 
+
 # ==========================
 # DASHBOARD
 # ==========================
@@ -57,28 +59,16 @@ if page == "Dashboard":
     col1, col2, col3, col4 = st.columns(4)
 
     with col1:
-        st.metric(
-            "Career Roles",
-            "25+"
-        )
+        st.metric("Career Roles", "25+")
 
     with col2:
-        st.metric(
-            "Skills Database",
-            "150+"
-        )
+        st.metric("Skills Database", "150+")
 
     with col3:
-        st.metric(
-            "Interview Questions",
-            "200+"
-        )
+        st.metric("Interview Questions", "200+")
 
     with col4:
-        st.metric(
-            "Learning Resources",
-            "100+"
-        )
+        st.metric("Learning Resources", "100+")
 
     st.divider()
 
@@ -117,51 +107,25 @@ if page == "Dashboard":
 
     st.subheader("🎯 Project Objective")
 
-    st.write(
-        """
-        AI Career Mentor Pro helps students analyze resumes,
-        identify skills, discover career opportunities,
-        improve employability, and prepare for placements.
-        """
-    )
-    
+    st.write("""
+    AI Career Mentor Pro helps students analyze resumes,
+    identify skills, discover career opportunities,
+    improve employability, and prepare for placements.
+    """)
+
     st.subheader("📊 Career Opportunities Overview")
 
     career_data = pd.DataFrame({
-        "Career": [
-            "AI",
-            "Data",
-            "Web",
-            "Java"
-        ],
-        "Demand": [
-            95,
-            85,
-            80,
-            75
-        ]
+        "Career": ["AI", "Data", "Web", "Java"],
+        "Demand": [95, 85, 80, 75]
     })
 
     st.bar_chart(
-    career_data.set_index("Career")
+        career_data.set_index("Career")
     )
 
-    ax.bar(
-        career_data["Career"],
-        career_data["Demand"]
-    )
+    st.success("System Ready For Analysis")
 
-    ax.set_ylabel("Demand Score")
-
-    ax.set_title(
-        "Career Demand Analysis"
-    )
-
-    st.pyplot(fig)
-
-    st.success(
-        "System Ready For Analysis"
-    )
 
 # ==========================
 # RESUME UPLOAD
@@ -207,6 +171,7 @@ elif page == "Resume Upload":
         st.success(career)
 
         if career == "AI Engineer":
+
             missing_skills = [
                 "Deep Learning",
                 "TensorFlow",
@@ -214,6 +179,7 @@ elif page == "Resume Upload":
             ]
 
         elif career == "Data Analyst":
+
             missing_skills = [
                 "Power BI",
                 "Excel",
@@ -221,6 +187,7 @@ elif page == "Resume Upload":
             ]
 
         elif career == "Web Developer":
+
             missing_skills = [
                 "React",
                 "Node.js",
@@ -228,6 +195,7 @@ elif page == "Resume Upload":
             ]
 
         else:
+
             missing_skills = [
                 "DSA",
                 "Git",
@@ -296,6 +264,7 @@ elif page == "Resume Upload":
         for step, item in enumerate(roadmap, start=1):
             st.success(f"Step {step}: {item}")
 
+
 # ==========================
 # SKILL DETECTION
 # ==========================
@@ -310,180 +279,177 @@ elif page == "Skill Detection":
 
     if st.button("Analyze Resume"):
 
-        skills = detect_skills(resume_text)
+        if not resume_text.strip():
 
-        st.subheader("✅ Detected Skills")
-        st.write(skills)
+            st.warning("Please enter your resume text before analysis.")
 
-        score = calculate_score(skills)
-
-        st.subheader("📊 Resume Score")
-        st.progress(score / 100)
-        st.metric("Score", f"{score}/100")
-
-        career = predict_career(skills)
-
-        st.subheader("🎯 Recommended Career")
-        st.success(career)
-
-        
-
-        
-
-        st.subheader("🤖 AI Career Recommendations")
-
-        recommendations = {
-            "AI Engineer":
-                "Focus on Deep Learning, TensorFlow, PyTorch and build at least 3 AI projects.",
-
-            "Data Analyst":
-                "Master SQL, Power BI, Excel and Dashboard Development.",
-
-            "Web Developer":
-                "Build Full Stack Projects using React, Node.js and MongoDB."
-        }
-
-        st.info(
-            recommendations.get(
-                career,
-                "Improve DSA, Git, Communication and Project Development."
-            )
-        )
-
-        st.subheader("🛣️ Personalized Career Roadmap")
-
-        roadmap = {
-            "AI Engineer": [
-                "Phase 1: Learn Python Advanced",
-                "Phase 2: Study Machine Learning",
-                "Phase 3: Learn Deep Learning",
-                "Phase 4: Build AI Projects",
-                "Phase 5: Deploy AI Models"
-            ],
-
-            "Data Analyst": [
-                "Phase 1: Learn Excel",
-                "Phase 2: Master SQL",
-                "Phase 3: Learn Power BI",
-                "Phase 4: Create Dashboards",
-                "Phase 5: Analyze Real Datasets"
-            ],
-
-            "Web Developer": [
-                "Phase 1: Learn HTML & CSS",
-                "Phase 2: Learn JavaScript",
-                "Phase 3: Master React",
-                "Phase 4: Learn Backend Development",
-                "Phase 5: Build Full Stack Projects"
-            ]
-        }
-
-        steps = roadmap.get(
-            career,
-            [
-                "Phase 1: Learn DSA",
-                "Phase 2: Learn Git & GitHub",
-                "Phase 3: Build Projects",
-                "Phase 4: Practice Aptitude",
-                "Phase 5: Apply for Internships"
-            ]
-        )
-
-        for step in steps:
-            st.success(step)
-
-        st.subheader("🎤 Interview Questions")
-
-        questions = get_questions(career)
-
-        for q in questions:
-            st.info(q)
-
-        
-
-    
-
-           
-
-
-        
-  
-        st.subheader("📚 Recommended Courses")
-        st.write("Predicted Career:", career)
-        courses = get_courses(career)
-
-        if courses:
-            for course in courses:
-                st.success(course)
         else:
-            st.warning("No recommended courses available for this career.")
 
-          
+            skills = detect_skills(resume_text)
 
-        
-        
-         
+            st.subheader("✅ Detected Skills")
+            st.write(skills)
 
-        
+            score = calculate_score(skills)
 
+            st.subheader("📊 Resume Score")
+            st.progress(score / 100)
+            st.metric("Score", f"{score}/100")
 
-            
+            career = predict_career(skills)
 
-        
+            st.subheader("🎯 Recommended Career")
+            st.success(career)
 
-        
+            st.subheader("🤖 AI Career Recommendations")
 
-        # ==========================
-# SKILL ANALYTICS
-# ==========================
+            recommendations = {
+                "AI Engineer":
+                    "Focus on Deep Learning, TensorFlow, PyTorch and build at least 3 AI projects.",
 
-        st.subheader("📊 Skill Analytics")
+                "Data Analyst":
+                    "Master SQL, Power BI, Excel and Dashboard Development.",
 
-        skill_scores = []
+                "Web Developer":
+                    "Build Full Stack Projects using React, Node.js and MongoDB."
+            }
 
-        for skill in skills:
+            st.info(
+                recommendations.get(
+                    career,
+                    "Improve DSA, Git, Communication and Project Development."
+                )
+            )
 
-            if skill.lower() in [
-                "python",
-                "java",
-                "machine learning",
-                "sql"
-            ]:
-                skill_scores.append(90)
+            st.subheader("🛣️ Personalized Career Roadmap")
 
-            elif skill.lower() in [
-                "html",
-                "css",
-                "javascript"
-            ]:
-                skill_scores.append(75)
+            roadmap = {
+                "AI Engineer": [
+                    "Phase 1: Learn Python Advanced",
+                    "Phase 2: Study Machine Learning",
+                    "Phase 3: Learn Deep Learning",
+                    "Phase 4: Build AI Projects",
+                    "Phase 5: Deploy AI Models"
+                ],
+
+                "Data Analyst": [
+                    "Phase 1: Learn Excel",
+                    "Phase 2: Master SQL",
+                    "Phase 3: Learn Power BI",
+                    "Phase 4: Create Dashboards",
+                    "Phase 5: Analyze Real Datasets"
+                ],
+
+                "Web Developer": [
+                    "Phase 1: Learn HTML & CSS",
+                    "Phase 2: Learn JavaScript",
+                    "Phase 3: Master React",
+                    "Phase 4: Learn Backend Development",
+                    "Phase 5: Build Full Stack Projects"
+                ]
+            }
+
+            steps = roadmap.get(
+                career,
+                [
+                    "Phase 1: Learn DSA",
+                    "Phase 2: Learn Git & GitHub",
+                    "Phase 3: Build Projects",
+                    "Phase 4: Practice Aptitude",
+                    "Phase 5: Apply for Internships"
+                ]
+            )
+
+            for step in steps:
+                st.success(step)
+
+            # ==========================
+            # INTERVIEW QUESTIONS
+            # ==========================
+
+            st.subheader("🎤 Interview Questions")
+
+            questions = get_questions(career)
+
+            for q in questions:
+                st.info(q)
+
+            # ==========================
+            # COURSE RECOMMENDATIONS
+            # ==========================
+
+            st.subheader("📚 Recommended Courses")
+
+            st.write("Predicted Career:", career)
+
+            courses = get_courses(career)
+
+            if courses:
+
+                for course in courses:
+                    st.success(course)
 
             else:
-                skill_scores.append(60)
 
-        df = pd.DataFrame({
-            "Skills": skills,
-            "Score": skill_scores
-        })
+                st.warning(
+                    "No recommended courses available for this career."
+                )
 
-        fig, ax = plt.subplots(figsize=(10,5))
+            # ==========================
+            # SKILL ANALYTICS
+            # ==========================
 
-        ax.bar(
-            df["Skills"],
-            df["Score"]
-        )
+            st.subheader("📊 Skill Analytics")
 
-        ax.set_title("Professional Skill Assessment")
-        ax.set_xlabel("Skills")
-        ax.set_ylabel("Score")
+            skill_scores = []
 
-        plt.xticks(rotation=45)
+            for skill in skills:
 
-        st.pyplot(fig)
+                if skill.lower() in [
+                    "python",
+                    "java",
+                    "machine learning",
+                    "sql"
+                ]:
 
-        st.subheader("📥 Download AI Report")
+                    skill_scores.append(90)
 
-        report = f"""
+                elif skill.lower() in [
+                    "html",
+                    "css",
+                    "javascript"
+                ]:
+
+                    skill_scores.append(75)
+
+                else:
+
+                    skill_scores.append(60)
+
+            if skills:
+
+                df = pd.DataFrame({
+                    "Skills": skills,
+                    "Score": skill_scores
+                })
+
+                st.bar_chart(
+                    df.set_index("Skills")
+                )
+
+            else:
+
+                st.warning(
+                    "No skills detected. Skill analytics cannot be displayed."
+                )
+
+            # ==========================
+            # DOWNLOAD AI REPORT
+            # ==========================
+
+            st.subheader("📥 Download AI Report")
+
+            report = f"""
 AI CAREER MENTOR PRO REPORT
 
 Recommended Career:
@@ -494,12 +460,11 @@ Detected Skills:
 
 Resume Score:
 {score}/100
-
 """
 
-        st.download_button(
-            label="📄 Download Report",
-            data=report,
-            file_name="AI_Career_Report.txt",
-            mime="text/plain"
-        )
+            st.download_button(
+                label="📄 Download Report",
+                data=report,
+                file_name="AI_Career_Report.txt",
+                mime="text/plain"
+            )
